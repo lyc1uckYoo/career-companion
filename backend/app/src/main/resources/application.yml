@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: career-companion
+  profiles:
+    default: foundation
+
+server:
+  port: ${SERVER_PORT:8080}

@@ -1,0 +1,35 @@
+import type { AnnouncementDetail } from '../../types/announcement'
+
+export const announcementDetail: AnnouncementDetail = {
+  id: 79001,
+  title: '系统维护提醒',
+  content: '平台将于周末进行例行维护。',
+  audienceType: 'ALL',
+  targetPrincipalId: null,
+  status: 'DRAFT',
+  version: 0,
+  createdBy: 99001,
+  recipientCount: 0,
+  createdAt: '2026-07-28T18:00:00+08:00',
+  updatedAt: '2026-07-28T18:00:00+08:00',
+  publishedAt: null,
+  withdrawnAt: null,
+  events: [
+    {
+      id: 1,
+      action: 'CREATE',
+      beforeStatus: null,
+      afterStatus: 'DRAFT',
+      beforeVersion: null,
+      afterVersion: 0,
+      contentHash: 'sha256:test',
+      audienceType: 'ALL',
+      targetPrincipalId: null,
+      actorType: 'ADMIN',
+      actorId: 99001,
+      reason: null,
+      occurredAt: '2026-07-28T18:00:00+08:00',
+      traceId: 'trace-announcement-create',
+    },
+  ],
+}

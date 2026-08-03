@@ -1,0 +1,81 @@
+spring:
+  datasource:
+    url: ${CAREERCOMPANION_DB_URL}
+    username: ${CAREERCOMPANION_DB_USERNAME}
+    password: ${CAREERCOMPANION_DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: ${CAREERCOMPANION_DB_POOL_SIZE:8}
+      minimum-idle: 1
+      connection-timeout: 5000
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    validate-on-migrate: true
+    clean-disabled: true
+  data:
+    redis:
+      host: ${CAREERCOMPANION_REDIS_HOST:127.0.0.1}
+      port: ${CAREERCOMPANION_REDIS_PORT:6379}
+      timeout: ${CAREERCOMPANION_REDIS_TIMEOUT:2s}
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 21MB
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+career-companion:
+  observability:
+    sql-slow-threshold-ms: ${CAREERCOMPANION_SQL_SLOW_THRESHOLD_MS:200}
+  traffic:
+    api-limit: ${CAREERCOMPANION_API_RATE_LIMIT:120}
+    api-window-seconds: ${CAREERCOMPANION_API_RATE_WINDOW_SECONDS:60}
+    key-prefix: ${CAREERCOMPANION_API_RATE_KEY_PREFIX:cc:rate}
+  security:
+    jwt:
+      secret: ${CAREERCOMPANION_JWT_SECRET}
+      ttl-seconds: ${CAREERCOMPANION_JWT_TTL_SECONDS:7200}
+      issuer: career-companion
+  verification:
+    secret: ${CAREERCOMPANION_VERIFICATION_SECRET:}
+    local-code-echo: ${CAREERCOMPANION_LOCAL_VERIFICATION_CODE_ECHO:false}
+    key-prefix: ${CAREERCOMPANION_VERIFICATION_KEY_PREFIX:cc:verification}
+  ai:
+    encryption-secret: ${CAREERCOMPANION_AI_ENCRYPTION_SECRET:${CAREERCOMPANION_JWT_SECRET}}
+    bailian-api-key: ${CAREERCOMPANION_BAILIAN_API_KEY:${CAREERCOMPANION_QWEN_API_KEY:${DASHSCOPE_API_KEY:${API_KEY:}}}}
+    volcengine-api-key: ${CAREERCOMPANION_VOLCENGINE_API_KEY:}
+    max-output-tokens: ${CAREERCOMPANION_AI_MAX_OUTPUT_TOKENS:1200}
+    concurrency:
+      core-size: ${CAREERCOMPANION_AI_CORE_SIZE:2}
+      max-size: ${CAREERCOMPANION_AI_MAX_SIZE:4}
+      queue-capacity: ${CAREERCOMPANION_AI_QUEUE_CAPACITY:20}
+    retry:
+      max-attempts: ${CAREERCOMPANION_AI_MAX_ATTEMPTS:2}
+      backoff-ms: ${CAREERCOMPANION_AI_RETRY_BACKOFF_MS:300}
+  files:
+    root: ${CAREERCOMPANION_FILE_STORAGE_ROOT:uploads}
+  rag:
+    files-root: ${CAREERCOMPANION_RAG_FILE_STORAGE_ROOT:${CAREERCOMPANION_FILE_STORAGE_ROOT:uploads}/knowledge}
+    chunk-size: ${CAREERCOMPANION_RAG_CHUNK_SIZE:1000}
+    chunk-overlap: ${CAREERCOMPANION_RAG_CHUNK_OVERLAP:150}
+    parser:
+      max-characters: ${CAREERCOMPANION_RAG_MAX_CHARACTERS:2000000}
+      timeout-ms: ${CAREERCOMPANION_RAG_PARSE_TIMEOUT_MS:15000}
+    ingestion:
+      core-size: ${CAREERCOMPANION_RAG_INGESTION_CORE_SIZE:2}
+      max-size: ${CAREERCOMPANION_RAG_INGESTION_MAX_SIZE:4}
+      queue-capacity: ${CAREERCOMPANION_RAG_INGESTION_QUEUE_CAPACITY:20}
+    embedding-model: ${CAREERCOMPANION_RAG_EMBEDDING_MODEL:text-embedding-v4}
+    embedding-base-url: ${CAREERCOMPANION_RAG_EMBEDDING_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+    embedding-dimensions: ${CAREERCOMPANION_RAG_EMBEDDING_DIMENSIONS:2048}
+    milvus:
+      endpoint: ${CAREERCOMPANION_MILVUS_ENDPOINT:http://127.0.0.1:19530}
+      token: ${CAREERCOMPANION_MILVUS_TOKEN:}
+      database: ${CAREERCOMPANION_MILVUS_DATABASE:default}
+      collection: ${CAREERCOMPANION_MILVUS_COLLECTION:career_knowledge_chunks}
+  mcp:
+    server-token: ${CAREERCOMPANION_MCP_SERVER_TOKEN:}
+    allow-unauthenticated-loopback: ${CAREERCOMPANION_MCP_ALLOW_UNAUTHENTICATED_LOOPBACK:false}
